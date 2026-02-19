@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --no-btn-bg: #f8f9fa;
+            --no-btn-text: #6c757d;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.1);
+            text-align: center;
+            width: 340px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+
+        h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 2rem; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        #yesBtn { 
+            background: var(--primary); 
+            color: white; 
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background: #ff3355;
+        }
+
+        #noBtn {
+            background-color: var(--no-btn-bg);
+            color: var(--no-btn-text);
+            border: 2px solid #e9ecef;
+            position: relative;
+            z-index: 100;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 25px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            opacity: 0.4;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Do you love me? ❤️</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="location.href='https://youtu.be/jRw_j5ib88I?si=wWVrVEwyNxVKha90'">Yes</button>
+            <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+    </div>
+
+    <div class="watermark">MADE BY PIN</div>
+
+    <script>
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'absolute';
+            
+            // Keeps the "No" button within a controlled radius
+            const range = 130; 
+            const newX = (Math.random() * range) - (range / 2);
+            const newY = (Math.random() * range) - (range / 2);
+
+            btn.style.transform = `translate(${newX}px, ${newY}px)`;
+        }
+    </script>
+</body>
+</html>
